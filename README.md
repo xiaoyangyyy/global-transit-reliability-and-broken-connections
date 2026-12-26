@@ -10,6 +10,20 @@
 | 增补 | 644 | 624 | 326 | 312 | 278 | 62 |
 | 合计 | 1,644 | 1,578 | 787 | 631 | 559 | 164 |
 
+## 用 Python 自行采集
+
+[采集脚本](src/collect.py) · [安装、配置与常见问题](COLLECT.md) · [依赖清单](requirements.txt)
+
+使用 Python 3.11 或更高版本，在克隆的仓库根目录运行。先列出波士顿的 4 个来源，再单独获取一份车辆位置快照。
+
+```sh
+python -m pip install -r requirements.txt
+python src/collect.py --city Boston --list
+python src/collect.py --feed mdb-1602 --once
+```
+
+需要持续采集时运行 `python src/collect.py --city Boston --loop`，按 Ctrl+C 停止。默认写入本机的 `transit-data/`。脚本从启动时开始采集，不回补历史，也不会上传本地数据。
+
 ## 原始数据下载
 
 [GitHub Releases 下载页](https://github.com/xiaoyangyyy/global-transit-reliability-and-broken-connections/releases/tag/archive-2026-12-26) 提供时刻表、采集日志和实时消息。请在 Assets 中下载相应文件。GitHub 自动生成的 Source code 只包含项目文件。

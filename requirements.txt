@@ -1,0 +1,4 @@
+requests>=2.32.4,<3
+gtfs-realtime-bindings>=1.0,<4
+protobuf>=5.29.5,<8
+zstandard>=0.23,<1

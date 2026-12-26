@@ -1,5 +1,8 @@
 /work/
 /outputs/
+/transit-data/
+/.venv/
+.ruff_cache/
 __pycache__/
 *.pyc
 .env*

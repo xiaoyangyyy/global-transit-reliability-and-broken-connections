@@ -1,5 +1,5 @@
 """Single-process, volume-bound transit archive. Python 3.11, Windows."""
-import os,sys,time,json,datetime as dt,msvcrt,zlib,zipfile,hashlib,sqlite3,io,gzip,threading,ctypes,shutil,stat,socket,ipaddress,urllib.parse as url,random
+import os,sys,time,json,datetime as dt,zipfile,hashlib,sqlite3,io,gzip,threading,shutil,stat,socket,ipaddress,urllib.parse as url
 from pathlib import Path
 import concurrent.futures as cf
 from email.utils import parsedate_to_datetime
@@ -45,7 +45,17 @@ def replace(p,b):
 def dump(p,o):replace(p,json.dumps(o,ensure_ascii=False,indent=1).encode('utf8'))
 def lock(d):
  p=d.root/'writer.lock';plain(p);f=p.open('a+b')
- f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1);return f
+ try:
+  if os.name=='nt':
+   import msvcrt
+   f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+  else:
+   import fcntl
+   fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ except OSError:
+  f.close()
+  raise OSError('Cannot lock archive. Check for another running collector.') from None
+ return f
 def untrusted(url0):
  p=url.urlsplit(url0)
  if p.scheme!='https' or p.port not in (None,443) or p.username or p.password or not p.hostname:return True
@@ -215,7 +225,7 @@ def update(state,v,item,stored):
    if p.get('raw_bytes',0)>5000000:delay=max(delay,900)
    if t-p.get('last_change',t)>1800:delay=max(delay,600)
  else:
-  delay=max(min(21600,120*2**min(8,p['failures'])),v.get('retry',0))
+  delay=max(item['seconds'],min(21600,120*2**min(8,p['failures'])),v.get('retry',0))
   if code in ('http_401','http_403','http_404','http_410','http_451'):delay=max(delay,86400)
   if code=='http_429':delay=max(delay,1800)
   if code in ('not_gtfsrt','invalid_gtfsrt','html','DecodeError','missing_gtfs_tables'):delay=max(delay,3600)
