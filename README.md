@@ -14,6 +14,8 @@
 
 [GitHub Releases 下载页](https://github.com/xiaoyangyyy/global-transit-reliability-and-broken-connections/releases/tag/archive-2026-12-26) 提供时刻表、采集日志和实时消息。请在 Assets 中下载相应文件。GitHub 自动生成的 Source code 只包含项目文件。
 
+**上传进行中**。在[时刻表索引](data/archive/schedules.csv)中查找班表 ID 和对应的分包名称，在[实时来源索引](data/archive/realtime.csv)中查找实时接口 ID。标记为 `queued_or_uploaded` 的文件将分批上线，以下载页实际可用文件为准。没有确认公开转发权的项目仅列来源和档案信息。
+
 | 文件名 | 内容 |
 | --- | --- |
 | `GTFS-字母-编号.zip` | 多个独立的原始 GTFS 时刻表 ZIP，内附来源、许可、时间及 SHA-256 |
