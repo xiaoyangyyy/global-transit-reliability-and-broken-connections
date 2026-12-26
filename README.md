@@ -10,6 +10,25 @@
 | 增补 | 644 | 624 | 326 | 312 | 278 | 62 |
 | 合计 | 1,644 | 1,578 | 787 | 631 | 559 | 164 |
 
+## 原始数据下载
+
+[GitHub Releases 下载页](https://github.com/xiaoyangyyy/global-transit-reliability-and-broken-connections/releases/tag/archive-2026-12-26) 提供时刻表、采集日志和实时消息。请在 Assets 中下载相应文件。GitHub 自动生成的 Source code 只包含项目文件。
+
+| 文件名 | 内容 |
+| --- | --- |
+| `GTFS-字母-编号.zip` | 多个独立的原始 GTFS 时刻表 ZIP，内附来源、许可、时间及 SHA-256 |
+| `RT-日期-000.zip` | 当天完整采集日志 `observations.csv` 和原始分包的来源说明 `feeds.json` |
+| `RT-日期-001.zip` 起 | 同一天的原始消息，按 SHA-256 去重，采用 Zstandard 压缩 |
+| `RT-日期-900.zip` 和 901 起 | 补充来源的索引与消息。900 与 000 的采集日志相同，来源的 included 标志各自指向所属批次 |
+
+日志时间为 UTC Unix 秒。`saved` 代表新增或发生变化的内容。`unchanged` 可以引用先前日期的消息。日志也包含请求失败记录和未公开原始消息的来源，使用前请查看各包内的许可和署名。历史消息并非实时服务。
+
+将同一天的索引和所需数据包放在同一目录，运行下列命令可查看某个来源的归档记录。仅在导出消息时需要安装 Python 的 `zstandard` 包。导出前会核验解压后的 SHA-256。
+
+```sh
+python src/read_snapshot.py ./downloads 20261222 mdb-3169 --save-first first.pb
+```
+
 ## 查看数据
 
 - 下载[离线交互报告](reports/city_coverage.html)，保存后用浏览器打开。可按城市、国家、名单、站点告警和匹配情况筛选。
@@ -31,4 +50,4 @@
 - `*_stops_min` 分别在 22–23 日、24–26 日两段内按站点 ID 去重后取较大值，属于保守下限。小时、日期和班次日按全期统计。
 - 运行 `python src/build.py` 可用 Python 3.11 标准库从两段城市汇总和普查 CSV 重建交互报告与明细，执行时不会联网或启动采集。
 
-`src/archive/` 保存采集程序与匹配核心源码供审阅。原始 GTFS、GTFS Realtime 归档、访问凭据、本机部署配置和调度任务均未上传。重建报告从汇总数据开始。各来源的访问和再分发条件详见普查表，地名与中心点依据 GeoNames（CC BY 4.0）。
+`src/archive/` 保存采集程序与匹配核心源码供审阅。重建报告从汇总数据开始。仓库不含访问凭据、本机部署配置和调度任务。各来源的访问和再分发条件详见普查表与发布包，地名与中心点依据 GeoNames（CC BY 4.0）。
