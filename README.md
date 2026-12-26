@@ -14,7 +14,18 @@
 
 [GitHub Releases 下载页](https://github.com/xiaoyangyyy/global-transit-reliability-and-broken-connections/releases/tag/archive-2026-12-26) 提供时刻表、采集日志和实时消息。请在 Assets 中下载相应文件。GitHub 自动生成的 Source code 只包含项目文件。
 
-**上传进行中**。在[时刻表索引](data/archive/schedules.csv)中查找班表 ID 和对应的分包名称，在[实时来源索引](data/archive/realtime.csv)中查找实时接口 ID。标记为 `queued_or_uploaded` 的文件将分批上线，以下载页实际可用文件为准。没有确认公开转发权的项目仅列来源和档案信息。
+**公开原始数据共 88 个 ZIP，合计 18,233,310,696 字节**。按[文件清单](data/archive/assets.csv)下载后，可用 [SHA256SUMS](data/archive/SHA256SUMS) 核对完整性。文件清单不计 GitHub 自动生成的源码压缩包。
+
+| 原始归档 | 本地核查 | 公开原件 | 仅索引或日志 |
+| --- | ---: | ---: | ---: |
+| GTFS 时刻表版本 | 823 | 570 | 253 |
+| GTFS Realtime 新增或变化快照 | 332,831 | 328,234 | 4,597 |
+
+[时刻表索引](data/archive/schedules.csv)按班表 ID 给出采集时间、原始哈希和下载包。公开部分覆盖 243 个班表来源。其余 151 个来源暂未确认允许公开分发历史版本。来源页面上的最新文件可能与采集版本不同。
+
+[实时来源索引](data/archive/realtime.csv)覆盖 380 个接口，367 个至少保存过一次快照，362 个有公开的原始消息。5 个接口仅列日志。其中 Metro Transit 的 928 次快照暂无可核实的历史转发授权，[Sound Transit 的使用条款](https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/transit-data-terms-use)要求使用最新数据，故未发布 3,669 次历史快照。另有 13 个接口在此次归档中没有新增或变化快照。
+
+城市覆盖报告基于本地全量归档。可用仓库内的汇总表重建报告，但仅使用公开的原始消息重新计算时，结果可能不同。快照数按采集记录计算，重复内容可共享一个消息文件。
 
 | 文件名 | 内容 |
 | --- | --- |
@@ -24,6 +35,8 @@
 | `RT-日期-900.zip` 和 901 起 | 补充来源的索引与消息。900 与 000 的采集日志相同，来源的 included 标志各自指向所属批次 |
 
 日志时间为 UTC Unix 秒。`saved` 代表新增或发生变化的内容。`unchanged` 可以引用先前日期的消息。日志也包含请求失败记录和未公开原始消息的来源，使用前请查看各包内的许可和署名。历史消息并非实时服务。
+
+各发布方保留其数据权利。BusOne 加工的数据适用 [BusOne 条款](https://proxy.busone.app/?lang=en#data-terms)及原数据方条款，其中部分仅限个人或非营利机构非商业使用。公开访问不代表所有数据均可自由商用。
 
 将同一天的索引和所需数据包放在同一目录，运行下列命令可查看某个来源的归档记录。仅在导出消息时需要安装 Python 的 `zstandard` 包。导出前会核验解压后的 SHA-256。
 
