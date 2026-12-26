@@ -1,0 +1,15 @@
+/work/
+/outputs/
+__pycache__/
+*.pyc
+.env*
+*.sqlite*
+*.part
+*.parquet
+*.dll
+*.obj
+*.log
+active.json
+feeds.json
+installation.json
+PAUSED

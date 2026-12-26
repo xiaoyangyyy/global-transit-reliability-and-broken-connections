@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球公共交通｜停采时的城市覆盖与完整度</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#17364b;background:#f3f6f7;font:15px/1.65 "Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:28px clamp(12px,3.5vw,54px) 40px}
+h1{font-size:clamp(22px,3vw,31px);font-weight:700;letter-spacing:-.03em;line-height:1.35;margin:6px 0}
+small,footer,.label{font-size:13px;color:#4f6676}
+.eyebrow{color:#096c64;letter-spacing:.08em;font-weight:700;font-size:13px}
+p{margin:6px 0}
+.top,.sub,.bar,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#scope,button,select,input{border:1px solid #bccbd0;border-radius:6px;font:inherit;background:white;padding:8px 11px;color:inherit;max-width:100%}
+select,button{cursor:pointer}button:hover{color:#08675f;border-color:#08675f}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #349ca5}
+#stats{background:#103349;color:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding:19px 10px;border-radius:10px;margin:20px 0 13px}
+.stat{padding:0 clamp(10px,2vw,27px);border-right:1px solid #365165}
+.stat:last-child{border:0}.stat div{font:700 clamp(26px,3vw,34px)/1.25 Arial,sans-serif;margin-bottom:3px}
+.stat:last-child div{color:#80ecd0}
+.stat span{color:#dae8ee;font-size:14px}
+details{background:white;border:1px solid #d2e0e5;border-radius:7px;padding:11px 15px;font-size:14px}
+details p{max-width:1040px;margin:10px 0}summary{cursor:pointer}
+nav{justify-content:flex-start;gap:10px;margin:19px 0 9px}
+input{flex:1;min-width:190px}
+.bar{font-size:13px;margin:10px 0;gap:6px;color:#456475}
+.bar b{color:#133e50}.key{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+i{display:inline-block;height:10px;width:10px;border-radius:2px;margin-left:6px}
+.box{overflow:auto;max-height:66vh;border-radius:8px;border:1px solid #d0dce1;background:white}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap}
+th{position:sticky;top:0;z-index:2;background:#e6eef1;color:#345061;font-size:13px;line-height:1.45}
+td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e2e9ed}
+td:first-child,th:first-child{position:sticky;left:0;box-shadow:1px 0 #e2e9ed;z-index:1;max-width:250px;white-space:normal;min-width:148px}
+th:first-child{z-index:3}
+td:first-child{background:#fff;font-weight:600;line-height:1.4}
+td:first-child small{font-weight:400;font-size:12px;display:block}
+td:nth-child(-n+3),th:nth-child(-n+3),td:last-child,th:last-child{text-align:left}
+tr:hover td{background:#f0f9fa}
+.tag{display:inline-block;background:#ecf0f3;color:#536778;border-radius:4px;font-size:12px;padding:2px 7px}
+.b0{background:#d8f1e8;color:#096052;font-weight:700}
+.b1{background:#dfedf9;color:#1b587a}.b2,.b3{background:#fff1d7;color:#805419}
+.z{color:#96a7ae}
+strong{color:#006d5d}
+canvas{display:block;width:210px;height:20px}
+footer{margin-top:16px}
+@media(max-width:760px){main{padding-top:17px}#stats{grid-template-columns:repeat(2,1fr);gap:16px 0;padding:15px 6px}.stat{border:0}.stat:first-child{grid-column:span 2}.stat:first-child div{display:inline-block;font-size:20px;margin-right:10px}.stat span{font-size:13px}nav input{flex-basis:100%}td,th{padding:9px 8px}td:first-child,th:first-child{min-width:114px;max-width:141px}nav select{font-size:14px}}
+</style>
+<main>
+<div class="eyebrow">全球公共交通可靠性研究　/　停采归档</div>
+<div class="top"><h1>城市覆盖与数据完整度</h1>
+<select aria-label="统计范围" id="scope"><option value="">全部候选地点</option><option value="1">原始 1,000 城</option><option value="0">增补 644 个地点</option></select></div>
+<div class="label" id="range"></div>
+<div id="stats"></div>
+<details><summary><b>“较完整”怎样判断？</b>　同班匹配 ≥ 30 小时，跨 ≥ 3 个 UTC 日期，预报站点 ≥ 50 个，班次日 ≥ 100 个</summary>
+<p>一个地点在所选网络内有站点、车辆坐标或可定位的站点事件，即算有本地记录。地名来自 GeoNames，统计单位含独立城市、郊区和市镇。多个地点可共用一个网络。每个候选地只核对普查中选定的网络，以中心 3 公里为范围。同一网络有重叠时归最近地点。静态站点合并全部时刻表版本，按站点 ID 去重，可能包含同站的不同站台。</p>
+<p>实时运行包括车辆位置，或能按站点 ID 匹配的到离站更新及跳站。仅有站点告警另计。表内「两项都有」表示两类记录在观察期内均出现，但未达到较完整的门槛。位置小时和更新小时只要求小时内出现过该类记录。相同内容重复返回不会增加小时数。</p>
+<p>同班匹配要求同一地点、网络和 UTC 小时内，位置与未来两小时内的明确到站预报有相同 trip_id。两条消息的时间戳与各自采集时间相差均不超过 15 分钟，位置记录若有单独时间戳也作同样检查。预报站点按相同时间要求计数，无须匹配到车辆。班次日按同一地点、UTC 日期和成功匹配的 trip_id 去重，不能当作实际发车次数。班次 ID 复用可能误配。</p>
+<p>预报、更新和告警的站点数为保守下限。每类站点分别在 12 月 22–23 日和 24–26 日两个时段内去重，再取较大值。这样不会重复计算两段都有的站点，也可能少计只在一段出现的站点。位置、更新和匹配的小时数、日期数及班次日均按全期统计。</p><p>小时数可不连续。站点缺 ID、缺少时间戳、只发布相对延误或仅覆盖郊区的网络可能被低估。此分级用于筛选换乘研究样本，无法证明全市全线路覆盖、到站实绩、换乘失败或受影响人数。站点告警未出现也可能是期间没有公告。</p>
+</details>
+<nav>
+<input type="search" id="find" aria-label="搜索" placeholder="搜索城市、国家、网络或 ID">
+<select id="mode" aria-label="数据类别"><option value="live">全部实时运行</option><option value="0">较完整</option><option value="rich">较完整且有站点告警</option><option value="pair">至少一次同班匹配</option><option value="both">两类运行数据齐备</option><option value="1">两项都有，未达门槛</option><option value="2">仅班次更新</option><option value="3">仅车辆位置</option><option value="4">实时仅有站点告警</option><option value="5">仅静态站点</option><option value="6">未核实本地记录</option><option value="all">所有候选地点</option></select>
+<select id="country" aria-label="国家或地区"><option value="">所有国家或地区</option></select>
+<select id="sort" aria-label="排序"><option value="">优先较完整</option><option value="h">同班匹配小时最多</option><option value="m">班次日最多</option><option value="p">预报站点最多</option><option value="v">位置小时最多</option><option value="t">更新小时最多</option><option value="a">告警站点最多</option></select>
+<button id="reset">重置</button>
+</nav>
+<div class="bar"><b id="count"></b><div class="key">逐小时记录（UTC） <i style="background:#e5ebee"></i>无运行记录<i style="background:#a2c3d8"></i>单项<i style="background:#487fa6"></i>双项<i style="background:#00816b"></i>同班匹配</div></div>
+<div class="box" id="scroll"><table><thead><tr><th>城市或市镇</th><th>国家或地区</th><th>数据类别</th><th>同班匹配<br>小时</th><th>匹配<br>日期数</th><th>匹配<br>班次日</th><th>预报站点<br>下限</th><th>逐小时记录　12 月 22–26 日</th><th>位置<br>小时</th><th>更新<br>小时</th><th>更新站点<br>下限</th><th>告警站点<br>下限</th><th>静态<br>站点</th><th>名单</th><th>网络 ID</th><th>运营商或汇总方</th></tr></thead><tbody id="body"></tbody></table></div>
+<footer>统计范围由右上角名单决定。搜索与类别筛选只改变表格。每个小时有一条符合条件的记录即可计入，首尾小时采集不足一小时。时间条中白线为 UTC 零点。数据来自 E 盘本地 GTFS 与 GTFS Realtime 归档。地名与中心点来自 GeoNames（CC BY 4.0）。</footer>
+</main>
+<script>
+const D=INJECTDATA;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('zh-CN'), text=(tag,s,cls='')=>{let a=document.createElement(tag);a.textContent=s;a.className=cls;return a};
+$('range').textContent=D.range+'  UTC　·　覆盖 84 个整点时段　·　核验 '+fmt(D.obs)+' 次新增或变化的实时快照';
+const labels=['较完整','两项都有','仅班次更新','仅车辆位置','仅站点告警','仅静态站点','未核实'];
+const hues=['#e5ebee','#a2c3d8','#487fa6','#00816b'];
+let scoped=[];
+function scope(){
+ scoped=D.rows.filter(r=>!$('scope').value||r.o===Number($('scope').value));
+ const nums=[['候选城市或市镇',scoped.length],['有本地记录',scoped.filter(r=>r.b<6).length],['有实时运行数据',scoped.filter(r=>r.b<4).length],['位置与班次更新都有',scoped.filter(r=>r.b<=1).length],['较完整',scoped.filter(r=>r.b===0).length]];
+ $('stats').replaceChildren(...nums.map(([l,v])=>{let a=text('div','','stat');a.append(text('div',fmt(v)),text('span',l));return a}));
+ const countries=[...new Set(scoped.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ $('country').replaceChildren(new Option('所有国家或地区',''),...countries.map(c=>new Option(c,c)));render()
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function render(){
+ const q=norm($('find').value.trim()),m=$('mode').value,c=$('country').value,s=$('sort').value;
+ let arr=scoped.filter(r=>(m==='all'||(m==='live'?r.b<4:m==='both'?r.b<2:m==='rich'?r.b===0&&r.a>0:m==='pair'?r.h>0:r.b===Number(m)))&&(!c||r.c===c)&&(!q||norm([r.n,r.cn,r.c,r.cc,r.k,r.pub,r.gid].join(' ')).includes(q)));
+ if(s)arr.sort((a,b)=>b[s]-a[s]);
+ $('count').textContent=fmt(arr.length)+' 个地点 · '+new Set(arr.map(r=>r.cc)).size+' 个国家或地区 · '+new Set(arr.map(r=>r.k)).size+' 个班表 ID';
+ const frag=document.createDocumentFragment();
+ for(let r of arr){
+ let tr=text('tr',''),td=text('td',r.cn||r.n);if(r.cn)td.append(text('small',r.n));td.title='GeoNames '+r.gid;tr.append(td,text('td',r.c));
+ td=text('td','');td.append(text('span',labels[r.b],'tag b'+r.b));tr.append(td);
+ const num=v=>tr.append(text('td',v?fmt(v):'0',v?'':'z'));
+ [r.h,r.d,r.m,r.p].forEach(num);
+ let el=document.createElement('canvas');el.width=420;el.height=40;let ctx=el.getContext('2d');
+ [...r.time].forEach((v,i)=>{ctx.fillStyle=hues[v];ctx.fillRect(i*5,2,5,36)});
+ for(let i=7;i<84;i+=24){ctx.fillStyle='white';ctx.fillRect(i*5-1,0,2,40)}
+ el.onmousemove=e=>{let i=Math.min(83,Math.floor(e.offsetX/el.clientWidth*84));el.title=new Date(Date.UTC(2026,11,22,17+i)).toISOString().slice(5,13).replace('T',' ')+':00 UTC · '+['无运行记录','单项','双项','同班匹配'][r.time[i]]};
+ td=text('td','');td.append(el);tr.append(td);
+ [r.v,r.t,r.u,r.a,r.s].forEach(num);tr.append(text('td',r.o?'原始':'增补'),text('td',r.k),text('td',r.pub));frag.append(tr)
+ }
+ $('body').replaceChildren(frag);$('scroll').scrollTop=0
+}
+for(const f of ['find','mode','country','sort'])$(f).oninput=render;
+$('scope').oninput=scope;$('reset').onclick=()=>{for(const id of ['scope','find','sort'])$(id).value='';$('mode').value='live';scope()};
+scope();
+</script></html>
+
+
